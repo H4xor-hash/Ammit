@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"ammit/internal/config"
-	"ammit/internal/hostscan"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/hostscan"
 )
 
 // Every YAML config example in the docs must load, and every rule must be documented.

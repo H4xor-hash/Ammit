@@ -5,8 +5,8 @@ import (
 	"io"
 	"text/tabwriter"
 
-	"ammit/internal/alert"
-	"ammit/internal/detect"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/detect"
 )
 
 // table counts clients for "replay -stats". A client is counted once, however

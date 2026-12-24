@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 // ErrSkip marks a line that is valid but holds nothing the rules look at.

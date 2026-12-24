@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/config"
 )
 
 type memory struct {

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 // mapping names the dotted JSON path that holds each event field.

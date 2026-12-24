@@ -17,10 +17,10 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"ammit/internal/alert"
-	"ammit/internal/ingest"
-	"ammit/internal/output"
-	"ammit/internal/parse"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/ingest"
+	"github.com/H4xor-hash/Ammit/internal/output"
+	"github.com/H4xor-hash/Ammit/internal/parse"
 )
 
 // Example is a commented configuration file, written by "ammit init".

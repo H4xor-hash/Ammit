@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 var errCombined = errors.New("not a common/combined log line")

@@ -1,4 +1,4 @@
-module ammit
+module github.com/H4xor-hash/Ammit
 
 go 1.25.0
 

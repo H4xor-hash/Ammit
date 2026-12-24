@@ -15,9 +15,9 @@ import (
 	"strings"
 	"syscall"
 
-	"ammit/internal/config"
-	"ammit/internal/daemon"
-	"ammit/internal/output"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/daemon"
+	"github.com/H4xor-hash/Ammit/internal/output"
 )
 
 func runDaemon(args []string, stdout, stderr io.Writer) error {

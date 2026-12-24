@@ -14,11 +14,11 @@ import (
 	"slices"
 	"strings"
 
-	"ammit/internal/alert"
-	"ammit/internal/config"
-	"ammit/internal/detect"
-	"ammit/internal/output"
-	"ammit/internal/parse"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/detect"
+	"github.com/H4xor-hash/Ammit/internal/output"
+	"github.com/H4xor-hash/Ammit/internal/parse"
 )
 
 // maxLine bounds memory use per log line. Longer lines count as unreadable.

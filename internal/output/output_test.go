@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"ammit/internal/alert"
-	"ammit/internal/hostscan"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/hostscan"
 )
 
 func sample() *alert.Alert {

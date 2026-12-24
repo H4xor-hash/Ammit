@@ -8,6 +8,9 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/ammit ./cmd/ammit 
     && mkdir -p /out/state
 
 FROM scratch
+LABEL org.opencontainers.image.title="Ammit" \
+      org.opencontainers.image.source="https://github.com/H4xor-hash/Ammit" \
+      org.opencontainers.image.licenses="Apache-2.0"
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=build /out/ammit /ammit
 COPY --from=build --chown=65532:65532 /out/state /var/lib/ammit

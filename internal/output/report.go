@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/hostscan"
+	"github.com/H4xor-hash/Ammit/internal/hostscan"
 )
 
 // WriteReport emits one scan report. The ocsf, ecs and cef formats describe

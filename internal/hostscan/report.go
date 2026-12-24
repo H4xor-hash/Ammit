@@ -14,7 +14,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"ammit/rules"
+	"github.com/H4xor-hash/Ammit/rules"
 )
 
 // Level says how strongly a finding points to ARTEX.

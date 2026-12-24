@@ -7,9 +7,15 @@
       "spec_version": "2.1",
       "id": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
       "created": "2026-12-23T00:00:00.000Z",
-      "modified": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-24T00:00:00.000Z",
       "name": "Ammit",
-      "identity_class": "organization"
+      "identity_class": "organization",
+      "external_references": [
+        {
+          "source_name": "Ammit",
+          "url": "https://github.com/H4xor-hash/Ammit"
+        }
+      ]
     },
     {
       "type": "tool",

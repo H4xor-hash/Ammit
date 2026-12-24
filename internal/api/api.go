@@ -16,11 +16,11 @@ import (
 	"strings"
 	"time"
 
-	spec "ammit/api"
-	"ammit/internal/alert"
-	"ammit/internal/hostscan"
-	"ammit/internal/respond"
-	"ammit/internal/store"
+	spec "github.com/H4xor-hash/Ammit/api"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/hostscan"
+	"github.com/H4xor-hash/Ammit/internal/respond"
+	"github.com/H4xor-hash/Ammit/internal/store"
 )
 
 const (

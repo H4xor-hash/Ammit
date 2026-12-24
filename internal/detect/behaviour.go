@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 // Behaviour describes what a client does over several requests, whether or not
@@ -238,16 +238,17 @@ func (s *state) remember(value string, at time.Time, window time.Duration, limit
 }
 
 // scriptBurst checks on pages as well as on scripts, because a sensor may
-// write the page after the scripts that followed it.
+// write the page after the scripts that followed it. For the same reason an
+// older page or asset that is written late does not replace a newer one.
 func (s *state) scriptBurst(rule *ScriptBurst, ev *event.Event) bool {
 	switch ext := strings.ToLower(path.Ext(ev.Path)); ext {
 	case "", ".html", ".htm", ".php", ".aspx", ".jsp":
 		if ev.Method != "GET" {
 			return false
 		}
-		s.page = ev.Time
+		s.page = later(s.page, ev.Time)
 	case ".css", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif", ".ico", ".woff", ".woff2", ".ttf":
-		s.asset = ev.Time
+		s.asset = later(s.asset, ev.Time)
 		return false
 	case ".js", ".mjs":
 		// Without a User-Agent the log most likely has no Referer field either.

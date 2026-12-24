@@ -20,11 +20,11 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	spec "ammit/api"
-	"ammit/internal/config"
-	"ammit/internal/detect"
-	"ammit/internal/notify"
-	"ammit/rules"
+	spec "github.com/H4xor-hash/Ammit/api"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/detect"
+	"github.com/H4xor-hash/Ammit/internal/notify"
+	"github.com/H4xor-hash/Ammit/rules"
 )
 
 type buffer struct {

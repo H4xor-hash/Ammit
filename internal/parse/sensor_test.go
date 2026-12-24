@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 // Zeek and Suricata lines were written by those programs for the lab capture,

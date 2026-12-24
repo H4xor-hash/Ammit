@@ -4,6 +4,8 @@
 
 # Ammit
 
+[![CI](https://github.com/H4xor-hash/Ammit/actions/workflows/ci.yml/badge.svg)](https://github.com/H4xor-hash/Ammit/actions/workflows/ci.yml)
+
 Ammit finds signs of [ARTEX](https://github.com/BaaRai/ARTEX), an autonomous pentest platform, in
 the logs you already have and on your own computers. It is a single program with no database, no account and no telemetry.
 
@@ -20,6 +22,8 @@ traffic and flags what is guilty. Blocking is a separate step and is off by defa
 Building Ammit requires [Go](https://go.dev/dl/) 1.25 or newer.
 
 ```sh
+git clone https://github.com/H4xor-hash/Ammit.git
+cd Ammit
 make build
 ./bin/ammit replay testdata/attack/combined.log
 ```
@@ -143,6 +147,11 @@ them as you protect the logs. [Privacy](docs/privacy.md) lists every connection 
 - [Architecture](docs/architecture.md): internal design
 - [Development](docs/development.md): building, testing, adding a rule
 
+## Contributing
+
+Report bugs and false positives as [issues](https://github.com/H4xor-hash/Ammit/issues). [Contributing](CONTRIBUTING.md) covers new rules and pull requests,
+[security policy](SECURITY.md) explains how to report a vulnerability, and the [changelog](CHANGELOG.md) lists changes.
+
 ## Licence
 
-[Apache-2.0](LICENSE). Nothing in this repository is copied from ARTEX.
+Copyright 2026 Nima H4X0R. Licensed under [Apache-2.0](LICENSE). Nothing in this repository is copied from ARTEX.

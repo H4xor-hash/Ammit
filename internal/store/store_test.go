@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/alert"
 )
 
 func TestSurvivesRestart(t *testing.T) {

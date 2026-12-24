@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/alert"
 )
 
 // Schema versions the machine formats follow.

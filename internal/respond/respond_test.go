@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"ammit/internal/alert"
-	"ammit/internal/config"
-	"ammit/internal/store"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/store"
 )
 
 // fakeRun records commands instead of running them. No test touches a real firewall.

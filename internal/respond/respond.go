@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	"ammit/internal/alert"
-	"ammit/internal/config"
-	"ammit/internal/notify"
-	"ammit/internal/store"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/notify"
+	"github.com/H4xor-hash/Ammit/internal/store"
 )
 
 // Firewall is the name of the local firewall as a way to block.

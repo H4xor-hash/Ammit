@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 // sensors makes parsers for sources that hold several kinds of record.

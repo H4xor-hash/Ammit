@@ -1,7 +1,7 @@
 # Security policy
 
-Please report vulnerabilities privately, through "Report a vulnerability" on the repository's Security
-tab, and not in a public issue. Include the version, a log line or config that shows the problem, and what
+Report vulnerabilities privately through [Report a vulnerability](https://github.com/H4xor-hash/Ammit/security/advisories/new),
+not in a public issue. Include the version, a log line or config that shows the problem, and what
 you expected.
 
 Log content is written by attackers, so a line that crashes Ammit, makes it use unbounded memory or

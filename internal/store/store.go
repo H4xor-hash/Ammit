@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"ammit/internal/alert"
-	"ammit/internal/ingest"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/ingest"
 )
 
 // Limits on what is kept. The oldest entries go first, but a block that is in

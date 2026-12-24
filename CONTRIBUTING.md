@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, false positives and new rules are all welcome. [Development](docs/development.md) explains the
+Bug reports, false positives and new rules are welcome as [issues](https://github.com/H4xor-hash/Ammit/issues) or pull requests. [Development](docs/development.md) explains the
 code and how to add a rule. Run `make check` before opening a pull request.
 
 - **False positives:** include the rule ID and the log line, with addresses and anything private replaced.

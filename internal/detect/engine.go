@@ -10,8 +10,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"ammit/internal/alert"
-	"ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/event"
 )
 
 const (

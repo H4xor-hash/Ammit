@@ -15,9 +15,9 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"ammit/internal/config"
-	"ammit/internal/detect"
-	"ammit/rules"
+	"github.com/H4xor-hash/Ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/detect"
+	"github.com/H4xor-hash/Ammit/rules"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

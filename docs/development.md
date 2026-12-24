@@ -23,8 +23,8 @@ log line -> internal/parse -> event.Event -> internal/detect -> alert.Alert -> i
 - `internal/hostscan` looks for ARTEX installs, using the indicators in `rules/host/host.yaml`.
 - `cmd/ammit` is the command line.
 
-The Go module is named `ammit`. To use its packages from another module, change the name in
-`go.mod` and in the imports to the address of your repository.
+The Go module is `github.com/H4xor-hash/Ammit`. Most packages are under `internal/`, which Go does not let
+other modules import.
 
 Git ignores logs, captures and keys, so that real ones are not committed by accident. Only `.log` files in `testdata/` are
 kept. Use only synthetic data there.

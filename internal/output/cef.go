@@ -8,8 +8,8 @@ import (
 	"time"
 	"unicode"
 
-	"ammit/internal/alert"
-	"ammit/internal/hostscan"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/hostscan"
 )
 
 var cefSeverity = map[string]int{"informational": 1, "low": 3, "medium": 6, "high": 8, "critical": 10}

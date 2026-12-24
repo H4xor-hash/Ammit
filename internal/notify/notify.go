@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"time"
 
-	"ammit/internal/config"
+	"github.com/H4xor-hash/Ammit/internal/config"
 )
 
 // Headers on every webhook request.

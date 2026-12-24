@@ -1,6 +1,6 @@
 [Unit]
 Description=Ammit detector
-Documentation=file:/usr/share/doc/ammit/README.md
+Documentation=https://github.com/H4xor-hash/Ammit
 After=network-online.target
 Wants=network-online.target
 

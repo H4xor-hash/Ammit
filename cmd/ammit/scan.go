@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"ammit/internal/hostscan"
-	"ammit/internal/output"
+	"github.com/H4xor-hash/Ammit/internal/hostscan"
+	"github.com/H4xor-hash/Ammit/internal/output"
 )
 
 const scanUsage = `Usage:

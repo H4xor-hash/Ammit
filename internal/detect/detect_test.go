@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"ammit/internal/alert"
-	"ammit/internal/event"
-	"ammit/rules"
+	"github.com/H4xor-hash/Ammit/internal/alert"
+	"github.com/H4xor-hash/Ammit/internal/event"
+	"github.com/H4xor-hash/Ammit/rules"
 )
 
 var t0 = time.Date(2026, 12, 23, 10, 0, 0, 0, time.UTC)
@@ -161,6 +161,16 @@ func TestShippedRules(t *testing.T) {
 			evs := scripts(15, "")
 			return append(evs[1:], evs[0])
 		}(), "AX-3003", AutomatedTooling},
+		{"older page written after the page", func() []*event.Event {
+			evs := scripts(15, "")
+			old := req(-2*time.Minute, ip, "/old", chrome)
+			return append([]*event.Event{evs[0], old}, evs[1:]...)
+		}(), "AX-3003", AutomatedTooling},
+		{"older image written after the style", func() []*event.Event {
+			evs := scripts(15, "", "/a.css")
+			old := req(-2*time.Minute, ip, "/old.png", chrome)
+			return append([]*event.Event{evs[0], evs[1], old}, evs[2:]...)
+		}(), "", ""},
 		{"few scripts", scripts(14, ""), "", ""},
 		{"browser scripts", scripts(30, "https://shop.example/"), "", ""},
 		{"scripts and styles", scripts(30, "", "/a.css"), "", ""},

@@ -2,9 +2,11 @@
 
 ## 1. Build
 
-Install [Go](https://go.dev/dl/) 1.25 or newer, then in this folder:
+Install [Go](https://go.dev/dl/) 1.25 or newer, then:
 
 ```sh
+git clone https://github.com/H4xor-hash/Ammit.git
+cd Ammit
 make build
 ./bin/ammit version
 ```
@@ -13,6 +15,12 @@ Without `make`, or on Windows:
 
 ```sh
 go build -o bin/ ./cmd/ammit
+```
+
+To install the latest version from the `main` branch into Go's `bin` folder without cloning:
+
+```sh
+go install github.com/H4xor-hash/Ammit/cmd/ammit@main
 ```
 
 The result is one file with nothing to install beside it. To build for another machine, set the target:

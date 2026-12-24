@@ -5,6 +5,11 @@ info:
   description: >-
     Read alerts, acknowledge them, start scans, send log lines and manage blocks. Every path except
     /api/v1/health needs the header "Authorization: Bearer TOKEN".
+  license:
+    name: Apache-2.0
+    url: https://github.com/H4xor-hash/Ammit/blob/main/LICENSE
+externalDocs:
+  url: https://github.com/H4xor-hash/Ammit/blob/main/docs/api.md
 servers:
   - url: http://127.0.0.1:8750
 security:
