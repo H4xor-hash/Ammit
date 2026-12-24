@@ -7,7 +7,7 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/H4xor-hash/Ammit/ci.yml?branch=main&label=build)](https://github.com/H4xor-hash/Ammit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/H4xor-hash/Ammit)](LICENSE)
 [![Go version](https://img.shields.io/github/go-mod/go-version/H4xor-hash/Ammit)](go.mod)
-[![Status: under development](https://img.shields.io/badge/status-under%20development-orange)](CHANGELOG.md)
+[![Version](https://img.shields.io/github/v/release/H4xor-hash/Ammit?include_prereleases&label=version)](https://github.com/H4xor-hash/Ammit/releases)
 
 Ammit finds signs of [ARTEX](https://github.com/BaaRai/ARTEX), an autonomous pentest platform, in
 the logs you already have and on your own computers. It is a single program with no database, no account and no telemetry.

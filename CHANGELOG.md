@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-24
+
+First release.
 
 - `ammit replay` checks access logs: nginx, Apache, Caddy, Traefik, Cloudflare, AWS WAF and custom JSON.
 - Nine rules for ARTEX itself, eleven for the tools it bundles and four for behaviour over time.
@@ -18,3 +22,6 @@
 - Blocking of client addresses: off by default, dry run first, always for a limited time.
 - Files for systemd, Docker, Kubernetes, launchd and Windows, and notes for seven SIEM and SOAR products.
 - `init`, `check-config`, `rules` and `version` commands.
+
+[Unreleased]: https://github.com/H4xor-hash/Ammit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/H4xor-hash/Ammit/releases/tag/v0.1.0

@@ -9,6 +9,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"text/tabwriter"
@@ -22,6 +23,21 @@ import (
 
 // version is set at build time with -ldflags "-X main.version=...".
 var version = "dev"
+
+func init() {
+	if info, ok := debug.ReadBuildInfo(); ok {
+		version = pickVersion(version, info.Main.Version)
+	}
+}
+
+// pickVersion falls back to the module version that Go records, so that a
+// program installed with "go install" knows its release too.
+func pickVersion(set, module string) string {
+	if set != "dev" || module == "" || module == "(devel)" {
+		return set
+	}
+	return module
+}
 
 const usage = `Ammit finds signs of the ARTEX pentest platform in your logs and on your computers.
 

@@ -17,10 +17,10 @@ Without `make`, or on Windows:
 go build -o bin/ ./cmd/ammit
 ```
 
-To install the latest version from the `main` branch into Go's `bin` folder without cloning:
+To install the latest release into Go's `bin` folder without cloning:
 
 ```sh
-go install github.com/H4xor-hash/Ammit/cmd/ammit@main
+go install github.com/H4xor-hash/Ammit/cmd/ammit@latest
 ```
 
 The result is one file with nothing to install beside it. To build for another machine, set the target:
@@ -29,7 +29,8 @@ The result is one file with nothing to install beside it. To build for another m
 GOOS=linux GOARCH=arm64 go build -o ammit-linux-arm64 ./cmd/ammit
 ```
 
-`make dist` builds Linux, macOS and Windows for amd64 and arm64 into `dist/`.
+`make dist` builds Linux, macOS and Windows for amd64 and arm64 into `dist/`, with their SHA-256 sums.
+The [releases](https://github.com/H4xor-hash/Ammit/releases) page has these files ready to download.
 
 The commands below write `ammit`. Use `./bin/ammit`, or copy the file to a folder on your `PATH`.
 

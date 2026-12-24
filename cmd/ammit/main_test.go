@@ -176,3 +176,16 @@ func TestReplayStats(t *testing.T) {
 		t.Error("the table shows an address")
 	}
 }
+
+func TestPickVersion(t *testing.T) {
+	for _, tt := range []struct{ set, module, want string }{
+		{"dev", "", "dev"},
+		{"dev", "(devel)", "dev"},
+		{"dev", "v0.1.0", "v0.1.0"},
+		{"v0.2.0", "v0.1.0", "v0.2.0"},
+	} {
+		if got := pickVersion(tt.set, tt.module); got != tt.want {
+			t.Errorf("pickVersion(%q, %q) = %q, want %q", tt.set, tt.module, got, tt.want)
+		}
+	}
+}
