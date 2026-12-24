@@ -1,0 +1,25 @@
+# Set the output to your own cluster. Do not write a password into this file;
+# use the Filebeat keystore.
+filebeat.inputs:
+  - type: filestream
+    id: ammit
+    paths: [/var/log/ammit/alerts.ndjson]
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+    processors:
+      - copy_fields:
+          fields:
+            - {from: event.id, to: "@metadata._id"}
+          fail_on_error: false
+          ignore_missing: true
+
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+output.elasticsearch:
+  hosts: ["https://elastic.example:9200"]
+  index: ammit-alerts
+  api_key: "${ES_API_KEY}"

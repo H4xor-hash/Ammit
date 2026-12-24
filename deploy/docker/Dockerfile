@@ -1,0 +1,17 @@
+# Build from the top folder: docker build -f deploy/docker/Dockerfile -t ammit .
+FROM golang:1.25-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/ammit ./cmd/ammit \
+    && mkdir -p /out/state
+
+FROM scratch
+COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY --from=build /out/ammit /ammit
+COPY --from=build --chown=65532:65532 /out/state /var/lib/ammit
+USER 65532:65532
+VOLUME /var/lib/ammit
+ENTRYPOINT ["/ammit"]
+CMD ["run", "-c", "/etc/ammit/ammit.yaml"]

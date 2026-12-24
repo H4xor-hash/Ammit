@@ -1,0 +1,86 @@
+# Tier 3: what a client does over time. These work with any User-Agent.
+# Derived from the ARTEX source at commit 16d3a3f.
+rules:
+  - id: AX-3001
+    title: ARTEX task-start probes
+    description: >-
+      One client sent HEAD requests for four fixed paths in the order ARTEX uses when a task starts.
+      It only does this for some goals.
+    tier: 3
+    attribution: artex-likely
+    score: 70
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1595, name: Active Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    behaviour:
+      sequence: {method: HEAD, paths: [/login, /signup, /app, /docs], window: 1m}
+    evidence: server/target_fingerprint.go:28-36, 230-233, 323
+    basis: source
+    false_positives: A link checker that asks for these four paths in this order, also with others between them.
+
+  - id: AX-3002
+    title: Several tools from one address
+    description: >-
+      One address used at least four kinds of command-line or automation client within half an hour, as
+      an agent does when it switches between tools.
+    tier: 3
+    attribution: automated-tooling
+    score: 50
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1595, name: Active Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    behaviour:
+      identities:
+        window: 30m
+        min: 4
+        families:
+          go: ["Go-http-client/"]
+          curl: ["curl/"]
+          wget: ["Wget/"]
+          python: ["python-requests/", "Python-urllib/", "python-httpx/", "aiohttp/"]
+          node: ["node-fetch", "undici"]
+          headless: ["HeadlessChrome/"]
+          norma: ["norma/"]
+          recon-script: ["spa-api-recon"]
+          ffuf: ["Fuzz Faster U Fool"]
+          sqlmap: ["sqlmap/"]
+          nmap: ["Nmap Scripting Engine"]
+          hydra: ["(Hydra)"]
+    evidence: Dockerfile tool list
+    basis: source
+    false_positives: Many people or servers behind one address, such as an office or a cloud gateway.
+
+  - id: AX-3003
+    title: Page followed by scripts only
+    description: >-
+      One client loaded a page and then at least 15 scripts, with no styles, images or fonts and no
+      Referer. Browsers do not load pages that way; script harvesters do.
+    tier: 3
+    attribution: automated-tooling
+    score: 50
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1594, name: Search Victim-Owned Websites, tactic: TA0043, tactic_name: Reconnaissance}]
+    behaviour:
+      script_burst: {scripts: 15, window: 1m}
+    evidence: skills/api-recon/scripts/harvest_static.py:145-175
+    basis: source
+    false_positives: >-
+      A returning visitor with cached styles, on a site that sets Referrer-Policy to no-referrer. Other
+      script harvesters.
+
+  - id: AX-3004
+    title: Steady request rate used by ARTEX
+    description: >-
+      One client held 2, 5 or 20 requests a second for two minutes, the limits of the ARTEX noise
+      profiles. Those are off by default, and other programs use round rates too. Only adds weight.
+    tier: 3
+    attribution: automated-tooling
+    score: 10
+    severity: informational
+    confidence: low
+    behaviour:
+      pace: {rates: [2, 5, 20], tolerance: 0.05, minutes: 2}
+    evidence: egress/egress.go:55-59
+    basis: source
+    false_positives: Polling clients and load tests.

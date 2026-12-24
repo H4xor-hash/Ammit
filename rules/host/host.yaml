@@ -1,0 +1,122 @@
+# Signs of an ARTEX install on a computer, used by "ammit scan".
+# Derived from reading the ARTEX source at commit 16d3a3f.
+#
+# level: confirmed (only ARTEX leaves this), probable (fits ARTEX, little else
+# does) or weak (needs something else beside it).
+host:
+  - id: AX-5001
+    title: ARTEX program file
+    level: confirmed
+    description: A Go program built from the ARTEX module. Renaming the file does not hide it.
+    values: [github.com/Autumn-27/artex]
+    evidence: go.mod module path
+  - id: AX-5002
+    title: File with an ARTEX name
+    level: weak
+    description: A program or release archive named like ARTEX, without the ARTEX module path inside.
+    values: ['^artex(\.exe)?$', '^artex-.+-(linux|darwin|windows)-(amd64|arm64)(\.exe|\.zip)?$']
+    evidence: release file names
+  - id: AX-5003
+    title: ARTEX traffic store
+    level: confirmed
+    description: The recording proxy CA beside the traffic index, or an index with ARTEX tables.
+    values: [_ca/mitmproxy-ca.pem, _index/index.sqlite]
+    evidence: data directory layout
+  - id: AX-5004
+    title: ARTEX source code
+    level: probable
+    description: A checkout of the ARTEX source. It shows the code is here, not that it was run.
+    values: [github.com/Autumn-27/artex]
+    evidence: go.mod module path
+  - id: AX-5005
+    title: ARTEX configuration file
+    level: probable
+    description: A config.json with the setting names ARTEX uses. Values are never reported.
+    values: [database, skill_dir, task_user_agents]
+    evidence: configuration keys
+  - id: AX-5006
+    title: ARTEX skills folder
+    level: probable
+    description: A folder holding at least four of the skills bundled with ARTEX.
+    values: [bbot-recon, edr-bypass-re, php2shell, scopesentry, patch-diff, codeaudit]
+    evidence: skills directory
+  - id: AX-5007
+    title: ARTEX key files
+    level: weak
+    description: jwt.key and secret.key side by side with the sizes ARTEX writes. Contents are never read.
+    values: [jwt.key, secret.key]
+    evidence: key file names and sizes
+  - id: AX-5008
+    title: ARTEX temporary folder
+    level: weak
+    description: A temporary folder with a prefix ARTEX uses.
+    values: [artex-exec-, artex-finding-export-, artex-skills-]
+    evidence: temporary directory prefixes
+  - id: AX-5009
+    title: ARTEX service definition
+    level: probable
+    description: A systemd unit with the name or description from the ARTEX install guide.
+    values: [artex.service, Description=ARTEX application]
+    evidence: documented systemd unit
+  - id: AX-5010
+    title: ARTEX browser extension
+    level: probable
+    description: The traffic capture extension. Its stored token is never read.
+    values: [ARTEX Traffic Capture]
+    evidence: browser extension manifest
+  - id: AX-5011
+    title: ARTEX process
+    level: confirmed
+    description: A running process with an argument, environment value or program file only ARTEX uses.
+    values: [__artex-exec-drop, "artex-pace:artex-pace@"]
+    evidence: server/execpriv.go:30-32, egress/pace.go:20-31
+  - id: AX-5012
+    title: Process with an ARTEX name
+    level: weak
+    description: A running process called artex, or with ARTEX_ environment variables.
+    values: [artex, ARTEX_]
+    evidence: default binary name and environment prefix
+  - id: AX-5013
+    title: ARTEX console
+    level: confirmed
+    description: A web server with the ARTEX console title or logo.
+    values:
+      - ARTEX — Autonomous Penetration Testing Console
+      - 0df1d1e638d279eb61fd8ed9ef3b25443a622186eb9374f018ee85eb23ef9d25
+    evidence: console page title and /logo.png SHA-256
+  - id: AX-5014
+    title: Web server that answers like the ARTEX API
+    level: probable
+    description: The health, status and refusal answers all match ARTEX, but the title does not.
+    values: [/api/health, /api/auth/status, /api/ammit-check]
+    evidence: server/security_headers.go:15-31 and API responses
+  - id: AX-5015
+    title: go-mitmproxy listener
+    level: weak
+    description: The recording proxy library ARTEX uses. Other programs use it too.
+    values: [此为代理服务器，不能直接发起请求]
+    evidence: go-mitmproxy answer to a direct request
+  - id: AX-5016
+    title: ARTEX container image
+    level: confirmed
+    description: A container or image with the ARTEX title label.
+    values: [org.opencontainers.image.title=ARTEX]
+    evidence: Dockerfile label
+  - id: AX-5017
+    title: Container or image with an ARTEX name
+    level: probable
+    description: An image named like the published or locally built ARTEX images.
+    values: ['(^|/)artex(-bench|-egress-guard)?(:|@|$)']
+    evidence: image names
+  - id: AX-5018
+    title: Container or volume with an ARTEX name
+    level: weak
+    description: The database container or a compose resource named after ARTEX.
+    values: ['^artex-(pg|artex-\d+|postgres-\d+|egress-guard-\d+)$', '^artex-pg$', '^artex_(pgdata|data|keys|skills|ghidra-data)$']
+    evidence: compose file and development script
+  - id: AX-5019
+    title: ARTEX egress firewall
+    level: probable
+    description: Firewall chains created by the ARTEX egress guard.
+    values: [ARTEX-EGRESS, ARTEX-EGRESS-HOST, ARTEX-DNS]
+    evidence: egress guard

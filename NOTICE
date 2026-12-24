@@ -1,0 +1,8 @@
+Ammit
+Copyright 2026 The Ammit authors
+
+Licensed under the Apache License, Version 2.0.
+
+This product is not affiliated with or endorsed by the ARTEX project.
+
+It uses go.yaml.in/yaml/v3, licensed under the MIT and Apache-2.0 licences.

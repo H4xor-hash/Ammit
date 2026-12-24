@@ -1,0 +1,262 @@
+openapi: 3.0.3
+info:
+  title: Ammit
+  version: "1"
+  description: >-
+    Read alerts, acknowledge them, start scans, send log lines and manage blocks. Every path except
+    /api/v1/health needs the header "Authorization: Bearer TOKEN".
+servers:
+  - url: http://127.0.0.1:8750
+security:
+  - token: []
+paths:
+  /api/v1/health:
+    get:
+      summary: Whether the program is running
+      security: []
+      responses:
+        "200": {description: Running, content: {application/json: {schema: {type: object, properties: {ok: {type: boolean}}}}}}
+  /api/v1/status:
+    get:
+      summary: Version, sources and counters
+      responses:
+        "200": {description: Status, content: {application/json: {schema: {$ref: "#/components/schemas/Status"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+  /api/v1/openapi.yaml:
+    get:
+      summary: This document
+      responses:
+        "200": {description: OpenAPI document, content: {application/yaml: {schema: {type: string}}}}
+        "401": {$ref: "#/components/responses/Error"}
+  /api/v1/alerts:
+    get:
+      summary: List alerts, newest first
+      parameters:
+        - {name: limit, in: query, description: "1 to 1000, default 100", schema: {type: integer}}
+        - {name: since, in: query, description: Only alerts changed at or after this time, schema: {type: string, format: date-time}}
+        - {name: min_attribution, in: query, schema: {$ref: "#/components/schemas/Attribution"}}
+        - {name: src_ip, in: query, schema: {type: string}}
+        - {name: acknowledged, in: query, schema: {type: boolean}}
+      responses:
+        "200":
+          description: Alerts
+          content:
+            application/json:
+              schema: {type: object, properties: {alerts: {type: array, items: {$ref: "#/components/schemas/Alert"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+  /api/v1/alerts/{id}:
+    get:
+      summary: One alert
+      parameters: [{$ref: "#/components/parameters/id"}]
+      responses:
+        "200": {description: Alert, content: {application/json: {schema: {$ref: "#/components/schemas/Alert"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/alerts/{id}/ack:
+    post:
+      summary: Acknowledge an alert
+      parameters: [{$ref: "#/components/parameters/id"}]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {by: {type: string}, note: {type: string}}}
+      responses:
+        "200": {description: The alert, content: {application/json: {schema: {$ref: "#/components/schemas/Alert"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/events:
+    post:
+      summary: Check log lines
+      description: The body is log lines in any supported format, up to 10 MB. Alerts appear under /api/v1/alerts.
+      parameters:
+        - {name: format, in: query, description: "Log format, default auto", schema: {type: string}}
+        - {name: source, in: query, description: "Name shown in alerts, default api", schema: {type: string}}
+      requestBody: {required: true, content: {text/plain: {schema: {type: string}}}}
+      responses:
+        "200":
+          description: What was read
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted: {type: integer}
+                  skipped: {type: integer, description: Valid lines that hold nothing the rules use}
+                  unreadable: {type: integer}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "413": {$ref: "#/components/responses/Error"}
+  /api/v1/rules:
+    get:
+      summary: Every built-in rule and host sign
+      responses:
+        "200": {description: Rules, content: {application/json: {schema: {type: object, properties: {rules: {type: array, items: {type: object}}, host: {type: array, items: {type: object}}}}}}}
+        "401": {$ref: "#/components/responses/Error"}
+  /api/v1/scans:
+    get:
+      summary: Recent scans, newest first
+      responses:
+        "200": {description: Scans, content: {application/json: {schema: {type: object, properties: {scans: {type: array, items: {$ref: "#/components/schemas/Scan"}}}}}}}
+        "401": {$ref: "#/components/responses/Error"}
+    post:
+      summary: Start a scan
+      description: One scan runs at a time. A net scan reaches only addresses allowed by api.scan_targets in the config.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind]
+              properties:
+                kind: {type: string, enum: [host, net]}
+                targets: {type: array, items: {type: string}, description: "Addresses or ranges, for kind net"}
+                port: {type: integer, description: "For kind net, default 8787"}
+      responses:
+        "202": {description: Started, content: {application/json: {schema: {$ref: "#/components/schemas/Scan"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "403": {$ref: "#/components/responses/Error"}
+        "409": {$ref: "#/components/responses/Error"}
+  /api/v1/scans/{id}:
+    get:
+      summary: One scan with its reports
+      parameters: [{$ref: "#/components/parameters/id"}]
+      responses:
+        "200": {description: Scan, content: {application/json: {schema: {$ref: "#/components/schemas/Scan"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+  /api/v1/actions:
+    get:
+      summary: Response actions, newest first
+      parameters:
+        - {name: state, in: query, schema: {type: string, enum: [active, reverted, failed]}}
+      responses:
+        "200": {description: Actions, content: {application/json: {schema: {type: object, properties: {actions: {type: array, items: {$ref: "#/components/schemas/Action"}}}}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+    post:
+      summary: Block an address for a limited time
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ip]
+              properties:
+                ip: {type: string}
+                duration: {type: string, example: 30m, description: "Default response.duration"}
+                via: {type: string, description: "firewall (default) or the name of a response webhook"}
+                reason: {type: string}
+                alert_id: {type: string}
+      responses:
+        "201": {description: Blocked, content: {application/json: {schema: {$ref: "#/components/schemas/Action"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "403": {$ref: "#/components/responses/Error"}
+        "502": {$ref: "#/components/responses/Error"}
+  /api/v1/actions/{id}/revert:
+    post:
+      summary: End a block early
+      parameters: [{$ref: "#/components/parameters/id"}]
+      responses:
+        "200": {description: The action, content: {application/json: {schema: {$ref: "#/components/schemas/Action"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+        "404": {$ref: "#/components/responses/Error"}
+        "502": {$ref: "#/components/responses/Error"}
+  /api/v1/audit:
+    get:
+      summary: Audit trail, newest first
+      parameters:
+        - {name: limit, in: query, description: "1 to 1000, default 100", schema: {type: integer}}
+      responses:
+        "200":
+          description: Entries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  audit:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        time: {type: string, format: date-time}
+                        actor: {type: string}
+                        event: {type: string}
+                        target: {type: string}
+                        detail: {type: string}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+components:
+  securitySchemes:
+    token: {type: http, scheme: bearer}
+  parameters:
+    id: {name: id, in: path, required: true, schema: {type: string}}
+  responses:
+    Error:
+      description: What went wrong
+      content: {application/json: {schema: {type: object, properties: {error: {type: string}}}}}
+  schemas:
+    Attribution: {type: string, enum: [automated-tooling, artex-likely, artex-confirmed]}
+    Status:
+      type: object
+      properties:
+        version: {type: string}
+        started: {type: string, format: date-time}
+        records: {type: integer}
+        unreadable: {type: integer}
+        rules: {type: integer}
+        sources: {type: array, items: {type: string}}
+        response: {type: string, enum: ["off", dry-run, "on"]}
+    Alert:
+      type: object
+      properties:
+        id: {type: string}
+        src_ip: {type: string}
+        host: {type: string, description: Set instead of src_ip for alerts from process logs}
+        attribution: {$ref: "#/components/schemas/Attribution"}
+        score: {type: integer}
+        severity: {type: string}
+        confidence: {type: string}
+        first_seen: {type: string, format: date-time}
+        last_seen: {type: string, format: date-time}
+        events: {type: integer}
+        rules: {type: array, items: {type: object}}
+        status: {type: string, enum: [open, closed]}
+        updated: {type: string, format: date-time}
+        acknowledged:
+          type: object
+          properties:
+            time: {type: string, format: date-time}
+            by: {type: string}
+            note: {type: string}
+    Scan:
+      type: object
+      properties:
+        id: {type: string}
+        kind: {type: string, enum: [host, net]}
+        state: {type: string, enum: [running, done, failed]}
+        started: {type: string, format: date-time}
+        ended: {type: string, format: date-time}
+        error: {type: string}
+        reports: {type: array, items: {type: object}}
+    Action:
+      type: object
+      properties:
+        id: {type: string}
+        type: {type: string, enum: [block_ip]}
+        ip: {type: string}
+        via: {type: string}
+        state: {type: string, enum: [active, reverted, failed]}
+        dry_run: {type: boolean}
+        reason: {type: string}
+        alert_id: {type: string}
+        created: {type: string, format: date-time}
+        expires: {type: string, format: date-time}
+        ended: {type: string, format: date-time}
+        error: {type: string}

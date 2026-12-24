@@ -1,0 +1,38 @@
+# Local working files
+/.local/
+
+# Build output
+/bin/
+/dist/
+
+# Local configuration, state, alerts and lab output
+ammit.yaml
+!/deploy/kubernetes/ammit.yaml
+*.local.yaml
+/state/
+api-token
+positions.json
+*.ndjson
+/lab/out/
+
+# Real logs and captures. The made-up samples in testdata/ are kept.
+*.log
+*.log.*
+*.pcap
+*.pcapng
+!/testdata/**/*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Indicators imported from an ARTEX checkout (AGPL-3.0, not for publication)
+/rules/local/
+
+.DS_Store
+__pycache__/

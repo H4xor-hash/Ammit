@@ -1,0 +1,38 @@
+[Unit]
+Description=Ammit detector
+Documentation=file:/usr/share/doc/ammit/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStartPre=/usr/local/bin/ammit check-config /etc/ammit/ammit.yaml
+ExecStart=/usr/local/bin/ammit run -c /etc/ammit/ammit.yaml
+Restart=on-failure
+RestartSec=5
+DynamicUser=yes
+# Debian and Ubuntu let the group adm read web server logs.
+SupplementaryGroups=adm
+StateDirectory=ammit
+StateDirectoryMode=0700
+# Secrets named with env: in the config, as NAME=value lines.
+EnvironmentFile=-/etc/ammit/environment
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

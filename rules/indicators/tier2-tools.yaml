@@ -1,0 +1,184 @@
+# Tier 2: default signatures of tools that ARTEX bundles.
+# These prove automated tooling, not ARTEX. They come from general knowledge of
+# the tools.
+rules:
+  - id: AX-2001
+    title: ffuf User-Agent
+    description: Default User-Agent of the ffuf web fuzzer.
+    tier: 2
+    attribution: automated-tooling
+    score: 60
+    severity: medium
+    confidence: high
+    attack: [{technique: T1595.003, name: Wordlist Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: user_agent, op: prefix, values: ["Fuzz Faster U Fool"]}
+    basis: general-knowledge
+    false_positives: Your own security testing.
+
+  - id: AX-2002
+    title: sqlmap User-Agent
+    description: Default User-Agent of the sqlmap SQL injection tool.
+    tier: 2
+    attribution: automated-tooling
+    score: 70
+    severity: high
+    confidence: high
+    attack: [{technique: T1190, name: Exploit Public-Facing Application, tactic: TA0001, tactic_name: Initial Access}]
+    match:
+      - {field: user_agent, op: prefix, values: ["sqlmap/"]}
+    basis: general-knowledge
+    false_positives: Your own security testing.
+
+  - id: AX-2003
+    title: SQL injection probe in query
+    description: Query text typical of automated SQL injection testing.
+    tier: 2
+    attribution: automated-tooling
+    score: 50
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1190, name: Exploit Public-Facing Application, tactic: TA0001, tactic_name: Initial Access}]
+    match:
+      - field: query
+        op: regex
+        values:
+          - '(?i)\bunion(?:\s|/\*.*?\*/)+(?:all(?:\s|/\*.*?\*/)+)?select(?:\s|/\*.*?\*/)+(?:null\b|\d+\s*,)'
+          - '(?i)\b(?:and|or)(?:\s|/\*.*?\*/)+\(?\s*\d+\s*=\s*\(?\d+'
+          - '(?i)\b(?:and|or)(?:\s|/\*.*?\*/)+\(?''[^'']*''\s*=\s*'''
+          - '(?i)\b(?:sleep|benchmark|pg_sleep)\s*\(\s*\d'
+          - '(?i)\bwaitfor(?:\s|/\*.*?\*/)+delay\b'
+          - '(?i)\border(?:\s|/\*.*?\*/)+by(?:\s|/\*.*?\*/)+\d+\s*(?:--|#)'
+        raw:
+          - '(?i)union(\s|\+|%20|/\*\*/)+(all(\s|\+|%20|/\*\*/)+)?select(\s|\+|%20|/\*\*/)+(null|\d+(,|%2c))'
+          - '(?i)(\s|\+|%20|/\*\*/)(and|or)(\s|\+|%20|/\*\*/)+(\(|%28)?\d+(\s|\+|%20|/\*\*/)*(=|%3d)(\s|\+|%20|/\*\*/)*(\(|%28)?\d+'
+          - '(?i)(and|or)(\s|\+|%20|/\*\*/)+(\(|%28)?(''|%27)[^''&]{0,40}(''|%27)(=|%3d)(''|%27)'
+          - '(?i)(sleep|benchmark)(\s|\+|%20|/\*\*/)*(\(|%28)(\s|\+|%20|/\*\*/)*\d'
+          - '(?i)waitfor(\s|\+|%20|/\*\*/)+delay'
+          - '(?i)order(\s|\+|%20|/\*\*/)+by(\s|\+|%20|/\*\*/)+\d+(\s|\+|%20|/\*\*/)*(--|#|%23)'
+    basis: general-knowledge
+    false_positives: Search boxes on sites about SQL; other scanners.
+
+  - id: AX-2004
+    title: Nmap scripting engine User-Agent
+    description: Default User-Agent of nmap HTTP scripts.
+    tier: 2
+    attribution: automated-tooling
+    score: 60
+    severity: medium
+    confidence: high
+    attack: [{technique: T1595.002, name: Vulnerability Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: user_agent, op: contains, values: ["Nmap Scripting Engine"]}
+    basis: general-knowledge
+    false_positives: Your own network inventory scans.
+
+  - id: AX-2005
+    title: Nmap probe path
+    description: Request paths that nmap sends during service and HTTP detection.
+    tier: 2
+    attribution: automated-tooling
+    score: 60
+    severity: medium
+    confidence: high
+    attack: [{technique: T1595.002, name: Vulnerability Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - field: path
+        op: regex
+        values:
+          - '^/nice ports,/Trinity\.txt\.bak$'
+          - '(?i)^/nmaplowercheck\d+$'
+          - '^/evox/about$'
+        raw:
+          - '(?i)^/nice(%20| )ports(%2c|,)/Tri(%6e|n)ity\.txt(%2e|\.)bak$'
+          - '(?i)^/nmaplowercheck\d+$'
+          - '^/evox/about$'
+    basis: general-knowledge
+    false_positives: Your own network inventory scans.
+
+  - id: AX-2006
+    title: Hydra User-Agent
+    description: Default User-Agent marker of the hydra password guessing tool.
+    tier: 2
+    attribution: automated-tooling
+    score: 70
+    severity: high
+    confidence: medium
+    attack: [{technique: T1110, name: Brute Force, tactic: TA0006, tactic_name: Credential Access}]
+    match:
+      - {field: user_agent, op: contains, values: ["(Hydra)"]}
+    basis: general-knowledge
+    false_positives: Your own security testing.
+
+  - id: AX-2007
+    title: Out-of-band callback domain in request
+    description: >-
+      The request carries a public interactsh callback domain, as nuclei and similar scanners
+      insert to detect blind vulnerabilities.
+    tier: 2
+    attribution: automated-tooling
+    score: 70
+    severity: high
+    confidence: medium
+    attack: [{technique: T1190, name: Exploit Public-Facing Application, tactic: TA0001, tactic_name: Initial Access}]
+    match:
+      - {field: any, op: regex, values: ['(?i)\.(oast\.(pro|live|site|online|fun|me)|interact\.sh)\b']}
+    basis: general-knowledge
+    false_positives: Your own security testing.
+
+  - id: AX-2008
+    title: Go HTTP client
+    description: >-
+      Default Go client. ARTEX task-start and enrichment probes send it, and so does a lot of
+      legitimate software, so it only adds weight.
+    tier: 2
+    attribution: automated-tooling
+    score: 10
+    severity: informational
+    confidence: low
+    match:
+      - {field: user_agent, op: prefix, values: ["Go-http-client/"]}
+    evidence: server/target_fingerprint.go
+    basis: source
+    false_positives: Health checks, monitoring and most Go services.
+
+  - id: AX-2009
+    title: Script or command-line client
+    description: Default User-Agent of curl, wget or a Python HTTP library. Only adds weight.
+    tier: 2
+    attribution: automated-tooling
+    score: 10
+    severity: informational
+    confidence: low
+    match:
+      - {field: user_agent, op: prefix, values: ["curl/", "Wget/", "python-requests/", "Python-urllib/"]}
+    basis: general-knowledge
+    false_positives: Scripts, package managers and integrations.
+
+  - id: AX-2010
+    title: Headless Chrome
+    description: Unmodified headless Chromium. Only adds weight.
+    tier: 2
+    attribution: automated-tooling
+    score: 20
+    severity: informational
+    confidence: low
+    match:
+      - {field: user_agent, op: contains, values: ["HeadlessChrome/"]}
+    basis: general-knowledge
+    false_positives: Synthetic monitoring, link previews and PDF renderers.
+
+  - id: AX-2011
+    title: Paramiko SSH client
+    description: >-
+      SSH banner of the Python library paramiko, which ARTEX bundles. Ansible and many scripts use it,
+      so it only adds weight. Needs Zeek or Suricata SSH records.
+    tier: 2
+    attribution: automated-tooling
+    score: 20
+    severity: informational
+    confidence: low
+    match:
+      - {field: ssh_client, op: prefix, values: ["paramiko_"]}
+    basis: general-knowledge
+    false_positives: Automation such as Ansible, backup scripts and file transfer tools.

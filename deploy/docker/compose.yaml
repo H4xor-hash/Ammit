@@ -1,0 +1,20 @@
+# Put your config in ammit.yaml beside this file, with
+# state_dir: /var/lib/ammit, then: docker compose up -d
+services:
+  ammit:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./ammit.yaml:/etc/ammit/ammit.yaml:ro
+      # Mount the folder, not a single file, or log rotation goes unnoticed.
+      - /var/log/nginx:/var/log/nginx:ro
+      - state:/var/lib/ammit
+    # For the API, set api.listen to 0.0.0.0:8750 in the config and uncomment:
+    # ports: ["127.0.0.1:8750:8750"]
+volumes:
+  state:

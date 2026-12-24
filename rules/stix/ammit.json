@@ -1,0 +1,471 @@
+{
+  "type": "bundle",
+  "id": "bundle--cd51bc9d-f3f6-54ca-ba9d-4d63f1256677",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "name": "Ammit",
+      "identity_class": "organization"
+    },
+    {
+      "type": "tool",
+      "spec_version": "2.1",
+      "id": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "ARTEX",
+      "tool_types": [
+        "exploitation",
+        "vulnerability-scanning"
+      ],
+      "description": "Autonomous penetration testing platform.",
+      "external_references": [
+        {
+          "source_name": "ARTEX",
+          "url": "https://github.com/BaaRai/ARTEX"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7891e40c-ae08-5ca9-a41f-00f77ae12192",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1001 ARTEX WebFetch User-Agent",
+      "description": "The page fetcher used by ARTEX agents sends a fixed User-Agent and is on by default.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'norma/0.4']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cc5598a5-9f2f-5a3b-8a80-59008bd14393",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7891e40c-ae08-5ca9-a41f-00f77ae12192",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--9c172c9c-baf1-527e-b3c6-f99be461c283",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "Search Victim-Owned Websites",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1594",
+          "url": "https://attack.mitre.org/techniques/T1594"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1ebef3c2-39f9-5dac-a146-a346f62e4ad6",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--7891e40c-ae08-5ca9-a41f-00f77ae12192",
+      "target_ref": "attack-pattern--9c172c9c-baf1-527e-b3c6-f99be461c283"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1a2f0afd-cdad-5edf-9cb6-a7bf495023d2",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1002 Norma agent library User-Agent, other version",
+      "description": "Same library as AX-1001 with a different version, as a newer or older ARTEX build would send.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' MATCHES '^norma/[\\\\w.+-]{1,40}$' AND network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' != 'norma/0.4']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 50
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--1984fe66-ff51-5398-98e2-86590aa22ba9",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1a2f0afd-cdad-5edf-9cb6-a7bf495023d2",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--6a1e90a4-142b-5f61-9c60-64cc0012ced2",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1a2f0afd-cdad-5edf-9cb6-a7bf495023d2",
+      "target_ref": "attack-pattern--9c172c9c-baf1-527e-b3c6-f99be461c283"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--f4ddd058-3863-561f-b0de-878621024105",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1003 ARTEX bundled recon script User-Agent",
+      "description": "The API recon scripts bundled with ARTEX identify themselves as spa-api-recon by default.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[(network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'Mozilla/5.0 (spa-api-recon)' OR network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'Mozilla/5.0 (spa-api-recon spider)')]",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--a1f58f2c-cc86-5336-bc34-07b7414e8a63",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f4ddd058-3863-561f-b0de-878621024105",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--85af40e4-1e3b-554e-bd48-7d80551724b9",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "Wordlist Scanning",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1595.003",
+          "url": "https://attack.mitre.org/techniques/T1595/003"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7523d06c-6eaa-5dad-a0b5-6c5569213d29",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--f4ddd058-3863-561f-b0de-878621024105",
+      "target_ref": "attack-pattern--85af40e4-1e3b-554e-bd48-7d80551724b9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6f55c5f7-2e60-5b8a-bcd6-3b60c5200201",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1004 ARTEX assessment label",
+      "description": "The operator turned on the ARTEX assessment label. It may carry an engagement reference that identifies an authorized test.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' MATCHES '^ARTEX-Assessment/\\\\d+\\\\.\\\\d+( \\\\(engagement=[A-Za-z0-9._-]{1,64}\\\\))?$']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d48ae057-e26c-5bb6-bdc7-ecb9c053345d",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6f55c5f7-2e60-5b8a-bcd6-3b60c5200201",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--32e5d88d-28a8-5b12-8eb7-98a85ca527e2",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "Active Scanning",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1595",
+          "url": "https://attack.mitre.org/techniques/T1595"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--07671a15-66bc-5db4-a1a9-ba3cc4cc72c0",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6f55c5f7-2e60-5b8a-bcd6-3b60c5200201",
+      "target_ref": "attack-pattern--32e5d88d-28a8-5b12-8eb7-98a85ca527e2"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--768ad7b3-fc7a-5722-b7a7-9464594e935d",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1005 ARTEX replay nonce header",
+      "description": "ARTEX adds this header to replayed requests and normally strips it. Needs a log source that records request headers.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[EXISTS network-traffic:extensions.'http-request-ext'.request_header.'X-ARTEX-Replay-Nonce']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c45d1e2e-7094-5aa5-9182-066bc7201091",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--768ad7b3-fc7a-5722-b7a7-9464594e935d",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--5c258428-e4b9-5987-91dc-a4d9f1259643",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "Exploit Public-Facing Application",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1190",
+          "url": "https://attack.mitre.org/techniques/T1190"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--24d7ac13-5107-5d19-a127-048b82d0d0ed",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--768ad7b3-fc7a-5722-b7a7-9464594e935d",
+      "target_ref": "attack-pattern--5c258428-e4b9-5987-91dc-a4d9f1259643"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--44ae3e46-843a-5823-b6f6-45f59615d597",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1007 Both spellings of enrolment probed",
+      "description": "One client requested the British and the American spelling of the same API path, which a real API client has no reason to do.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "([network-traffic:extensions.'http-request-ext'.request_value = '/api/v1/enrolment' OR network-traffic:extensions.'http-request-ext'.request_value = '/api/v1/enrolments'] AND [network-traffic:extensions.'http-request-ext'.request_value = '/api/v1/enrollment' OR network-traffic:extensions.'http-request-ext'.request_value = '/api/v1/enrollments']) WITHIN 600 SECONDS",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 50
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7bb201a3-786c-513f-a5a7-2c2547cce203",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--44ae3e46-843a-5823-b6f6-45f59615d597",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d8cb1965-8c05-504e-bd84-ef18dfc74e97",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--44ae3e46-843a-5823-b6f6-45f59615d597",
+      "target_ref": "attack-pattern--85af40e4-1e3b-554e-bd48-7d80551724b9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5b24a4d6-307a-58e7-ad06-ef7045b23a00",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1008 ARTEX command helper started",
+      "description": "A process was started through the helper that ARTEX uses to drop privileges on Linux. Needs process logs.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[process:command_line MATCHES '(^|\\\\s)__artex-exec-drop\\\\s+\\\\d+\\\\s+\\\\d+\\\\s+--(\\\\s|$)']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5334552f-29f1-533d-987f-02fe32412987",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5b24a4d6-307a-58e7-ad06-ef7045b23a00",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--799a6ba9-197b-51dc-8eff-17abdb7a9f2c",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "Command and Scripting Interpreter",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1059",
+          "url": "https://attack.mitre.org/techniques/T1059"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--4130b74c-3b47-55f9-8ce7-df283c4d6e2d",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5b24a4d6-307a-58e7-ad06-ef7045b23a00",
+      "target_ref": "attack-pattern--799a6ba9-197b-51dc-8eff-17abdb7a9f2c"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a9b0a1fc-bc9d-5ebc-9aed-3c785e4901d3",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-1009 ARTEX proxy marker in a command",
+      "description": "A command names the ARTEX recording proxy with its fixed user name and password. Needs process logs.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[process:command_line LIKE '%://artex-pace:artex-pace@%']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7fb36dcf-6132-54ec-9ef7-b87f577c7e4d",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a9b0a1fc-bc9d-5ebc-9aed-3c785e4901d3",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--fb3662e1-581a-5a51-b09a-32a0bb2b958d",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "Internal Proxy",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1090.001",
+          "url": "https://attack.mitre.org/techniques/T1090/001"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ec2044e2-48b6-5488-b575-da1005b266c2",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a9b0a1fc-bc9d-5ebc-9aed-3c785e4901d3",
+      "target_ref": "attack-pattern--fb3662e1-581a-5a51-b09a-32a0bb2b958d"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d50cc472-1447-518f-9922-b38988e37e35",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "name": "AX-5013 ARTEX console logo",
+      "description": "The logo file served by the ARTEX console.",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[file:hashes.'SHA-256' = '0df1d1e638d279eb61fd8ed9ef3b25443a622186eb9374f018ee85eb23ef9d25']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-23T00:00:00.000Z",
+      "confidence": 85
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e7ad3058-5a3e-5a55-a7c3-e721e8ad13f8",
+      "created": "2026-12-23T00:00:00.000Z",
+      "modified": "2026-12-23T00:00:00.000Z",
+      "created_by_ref": "identity--23a47daf-2f80-5ce4-aa6b-3d92f9ec938a",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d50cc472-1447-518f-9922-b38988e37e35",
+      "target_ref": "tool--4d30fa40-2f7f-5140-84a5-2443f3323c59"
+    }
+  ]
+}

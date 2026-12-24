@@ -1,0 +1,96 @@
+# One pod that watches ingress logs sent to it by syslog, and an API for tools
+# in the cluster. Replace the image, and the addresses in allow_from.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ammit
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ammit
+  namespace: ammit
+data:
+  ammit.yaml: |
+    version: 1
+    state_dir: /var/lib/ammit
+    sources:
+      - name: ingress
+        listen: udp://0.0.0.0:5514
+        allow_from: [10.0.0.0/8]
+        format: auto
+    api:
+      enabled: true
+      listen: 0.0.0.0:8750
+      token: env:AMMIT_API_TOKEN
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ammit
+  namespace: ammit
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ammit
+  namespace: ammit
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: ammit}
+  template:
+    metadata:
+      labels: {app: ammit}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: ammit
+          image: registry.example/ammit:latest
+          ports:
+            - {name: syslog, containerPort: 5514, protocol: UDP}
+            - {name: api, containerPort: 8750}
+          env:
+            - name: AMMIT_API_TOKEN
+              valueFrom:
+                secretKeyRef: {name: ammit, key: api-token}
+          readinessProbe:
+            httpGet: {path: /api/v1/health, port: api}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: config, mountPath: /etc/ammit}
+            - {name: state, mountPath: /var/lib/ammit}
+      volumes:
+        - name: config
+          configMap: {name: ammit}
+        - name: state
+          persistentVolumeClaim: {claimName: ammit}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ammit
+  namespace: ammit
+spec:
+  selector: {app: ammit}
+  ports:
+    - {name: syslog, port: 5514, protocol: UDP, targetPort: syslog}
+    - {name: api, port: 8750, targetPort: api}

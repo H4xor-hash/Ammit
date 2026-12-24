@@ -1,0 +1,171 @@
+# Tier 1: strings and paths specific to ARTEX.
+# Every rule here is derived from reading the ARTEX source at commit 16d3a3f.
+rules:
+  - id: AX-1001
+    title: ARTEX WebFetch User-Agent
+    description: >-
+      The page fetcher used by ARTEX agents sends a fixed User-Agent and is on by default.
+    tier: 1
+    attribution: artex-confirmed
+    score: 100
+    severity: high
+    confidence: high
+    attack: [{technique: T1594, name: Search Victim-Owned Websites, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: user_agent, op: equals, values: ["norma/0.4"]}
+    evidence: Norma tool/webfetch.go:236
+    basis: source
+    false_positives: Another application built on the same Norma agent library.
+
+  - id: AX-1002
+    title: Norma agent library User-Agent, other version
+    description: >-
+      Same library as AX-1001 with a different version, as a newer or older ARTEX build would send.
+    tier: 1
+    attribution: artex-likely
+    score: 70
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1594, name: Search Victim-Owned Websites, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: user_agent, op: regex, values: ['^norma/[\w.+-]{1,40}$']}
+      - {field: user_agent, op: equals, values: ["norma/0.4"], negate: true}
+    evidence: Norma tool/webfetch.go:236
+    basis: source
+    false_positives: Any application built on the Norma agent library.
+
+  - id: AX-1003
+    title: ARTEX bundled recon script User-Agent
+    description: >-
+      The API recon scripts bundled with ARTEX identify themselves as spa-api-recon by default.
+    tier: 1
+    attribution: artex-confirmed
+    score: 100
+    severity: high
+    confidence: high
+    attack: [{technique: T1595.003, name: Wordlist Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: user_agent, op: equals, values: ["Mozilla/5.0 (spa-api-recon)", "Mozilla/5.0 (spa-api-recon spider)"]}
+    evidence: skills/api-recon/scripts/harvest_static.py:23, spider_mpa.py:22
+    basis: source
+    false_positives: Someone running those scripts outside ARTEX.
+
+  - id: AX-1004
+    title: ARTEX assessment label
+    description: >-
+      The operator turned on the ARTEX assessment label. It may carry an engagement reference that
+      identifies an authorized test.
+    tier: 1
+    attribution: artex-confirmed
+    score: 100
+    severity: high
+    confidence: high
+    attack: [{technique: T1595, name: Active Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: user_agent, op: regex, values: ['^ARTEX-Assessment/\d+\.\d+( \(engagement=[A-Za-z0-9._-]{1,64}\))?$']}
+    evidence: config/task_user_agents.go:15,65
+    basis: source
+    false_positives: None known.
+
+  - id: AX-1005
+    title: ARTEX replay nonce header
+    description: >-
+      ARTEX adds this header to replayed requests and normally strips it. Needs a log source that
+      records request headers.
+    tier: 1
+    attribution: artex-confirmed
+    score: 100
+    severity: high
+    confidence: high
+    attack: [{technique: T1190, name: Exploit Public-Facing Application, tactic: TA0001, tactic_name: Initial Access}]
+    match:
+      - {field: "header:x-artex-replay-nonce", op: exists}
+    evidence: traffic/rewrite_flow.go:428-463
+    basis: source
+    false_positives: None known.
+
+  - id: AX-1006
+    title: Distinctive ARTEX API paths
+    description: >-
+      One client requested several unusual API paths that appear together in the ARTEX wordlist.
+      Works with any User-Agent.
+    tier: 1
+    attribution: artex-likely
+    score: 70
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1595.003, name: Wordlist Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - field: path
+        op: equals
+        values:
+          - /api/v1/certificates/renew
+          - /api/v1/certificates/replace
+          - /api/v1/enrolment
+          - /api/v1/enrolments
+          - /api/v1/enrollment
+          - /api/v1/enrollments
+          - /api/v1/renewal-queue
+          - /api/v1/edges
+          - /api/v1/peers
+          - /api/v1/deployments
+    aggregate: {distinct_paths: 5, window: 10m}
+    evidence: skills/api-recon/wordlists/api.txt
+    basis: source
+    false_positives: A client of an API that really serves these paths. Disable the rule there.
+
+  - id: AX-1007
+    title: Both spellings of enrolment probed
+    description: >-
+      One client requested the British and the American spelling of the same API path, which a real
+      API client has no reason to do.
+    tier: 1
+    attribution: artex-likely
+    score: 60
+    severity: medium
+    confidence: medium
+    attack: [{technique: T1595.003, name: Wordlist Scanning, tactic: TA0043, tactic_name: Reconnaissance}]
+    match:
+      - {field: path, op: equals, values: [/api/v1/enrolment, /api/v1/enrolments, /api/v1/enrollment, /api/v1/enrollments]}
+    aggregate:
+      window: 10m
+      path_groups:
+        - [/api/v1/enrolment, /api/v1/enrolments]
+        - [/api/v1/enrollment, /api/v1/enrollments]
+    evidence: skills/api-recon/wordlists/api.txt
+    basis: source
+    false_positives: Another scanner whose wordlist holds both spellings.
+
+  - id: AX-1008
+    title: ARTEX command helper started
+    description: >-
+      A process was started through the helper that ARTEX uses to drop privileges on Linux. Needs
+      process logs.
+    tier: 1
+    attribution: artex-confirmed
+    score: 100
+    severity: high
+    confidence: high
+    attack: [{technique: T1059, name: Command and Scripting Interpreter, tactic: TA0002, tactic_name: Execution}]
+    match:
+      - {field: command_line, op: regex, values: ['(^|\s)__artex-exec-drop\s+\d+\s+\d+\s+--(\s|$)']}
+    evidence: server/execpriv.go:30-32
+    basis: source
+    false_positives: Security research on ARTEX.
+
+  - id: AX-1009
+    title: ARTEX proxy marker in a command
+    description: >-
+      A command names the ARTEX recording proxy with its fixed user name and password. Needs process
+      logs.
+    tier: 1
+    attribution: artex-confirmed
+    score: 100
+    severity: high
+    confidence: high
+    attack: [{technique: T1090.001, name: Internal Proxy, tactic: TA0011, tactic_name: Command and Control}]
+    match:
+      - {field: command_line, op: contains, values: ["://artex-pace:artex-pace@"]}
+    evidence: egress/pace.go:20-31
+    basis: source
+    false_positives: Security research on ARTEX.

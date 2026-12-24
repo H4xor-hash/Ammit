@@ -1,0 +1,2 @@
+{"level": "info", "ts": 1798020000.0, "msg": "server running"}
+{"level": "info", "ts": 1798020001.5, "logger": "http.log.access", "msg": "handled request", "request": {"remote_ip": "192.0.2.40", "proto": "HTTP/1.1", "method": "POST", "host": "www.example", "uri": "/api/login", "headers": {"User-Agent": ["Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"], "X-Artex-Replay-Nonce": ["6f1d"]}}, "size": 10, "status": 401}

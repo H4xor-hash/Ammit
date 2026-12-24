@@ -1,0 +1,99 @@
+# Ammit configuration. Every setting is optional.
+# Check your edits with: ammit check-config ammit.yaml
+version: 1
+
+# Logs to read. Turn a source off with "enabled: false" instead of deleting it.
+sources:
+  - name: web
+    enabled: true
+    path: /var/log/nginx/access.log
+    # auto, combined (nginx and Apache), caddy, traefik, cloudflare, aws-waf,
+    # zeek, suricata, auditd, sysmon, osquery, or json with your own mapping.
+    format: auto
+
+  - name: custom-json
+    enabled: false
+    path: /var/log/app/requests.json
+    format: json
+    # Left: Ammit field. Right: where your log keeps it (dots go deeper).
+    # src_ip and uri are required.
+    fields:
+      time: timestamp
+      src_ip: client.ip
+      method: http.method
+      uri: http.path
+      status: http.status
+      user_agent: http.user_agent
+
+# Your own reverse proxies or load balancers. Only requests from these
+# addresses have their X-Forwarded-For header believed.
+trusted_proxies: []
+# List single addresses, because anyone in a listed range can fake a client.
+# trusted_proxies: [10.0.0.5, 192.0.2.10]
+
+detection:
+  # Score from 1 to 100 at which a client becomes an alert.
+  min_score: 50
+  # Quiet time after which a returning client counts as a new session.
+  session_gap: 30m
+  # Rules to switch off. List them with: ammit rules
+  disabled_rules: []
+  # Clients never to report, such as your own scanners.
+  ignore_sources: []
+  # Folder with extra rule files of your own (*.yaml).
+  rules_dir: ""
+
+output:
+  # text for people; json, ocsf or ecs (one object per line) for tools.
+  format: text
+
+# Everything below is for "ammit run", which watches the logs all the time.
+
+# Folder for alerts, the audit trail and reading positions. Without it they
+# are kept in memory and a restart begins at the end of each log.
+state_dir: ""
+# state_dir: /var/lib/ammit
+
+api:
+  enabled: false
+  listen: 127.0.0.1:8750
+  # env:NAME or file:/path. Left empty, a token is made in state_dir.
+  token: ""
+  # Needed when listen is an address other computers can reach.
+  tls_cert: ""
+  tls_key: ""
+  # Addresses that may be scanned through the API.
+  scan_targets: []
+
+notify:
+  # Least certain alert to send: automated-tooling, artex-likely or artex-confirmed.
+  min_attribution: automated-tooling
+  webhooks: []
+  # - name: soar
+  #   url: https://soar.example/hooks/ammit
+  #   format: json                 # json, ocsf or ecs
+  #   secret: env:AMMIT_HOOK_SECRET   # signs each request
+  syslog: []
+  # - name: siem
+  #   address: tls://siem.example:6514    # udp://, tcp:// or tls://
+  #   format: cef                  # cef, json, ocsf or ecs
+
+scan:
+  # Repeat the host scan, for example 24h. 0s means never.
+  host_every: 0s
+
+response:
+  # Lets the API, and the automatic setting below, block addresses.
+  enabled: false
+  # Only write down what would be blocked. Set false to really block.
+  dry_run: true
+  duration: 1h
+  max_duration: 24h
+  # Addresses never to block. This computer and trusted_proxies are included.
+  never_block: []
+  # Other ways to block, called with the address and the end time.
+  webhooks: []
+  automatic:
+    enabled: false
+    min_attribution: artex-confirmed
+    via: firewall

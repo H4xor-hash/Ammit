@@ -1,0 +1,22 @@
+<group name="ammit,ids,">
+  <rule id="100750" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="attribution">^artex-confirmed$|^artex-likely$|^automated-tooling$</field>
+    <description>Ammit alert</description>
+  </rule>
+  <rule id="100751" level="6">
+    <if_sid>100750</if_sid>
+    <field name="attribution">^automated-tooling$</field>
+    <description>Ammit: automated attack tooling from $(src_ip)$(host), score $(score)</description>
+  </rule>
+  <rule id="100752" level="10">
+    <if_sid>100750</if_sid>
+    <field name="attribution">^artex-likely$</field>
+    <description>Ammit: likely ARTEX activity from $(src_ip)$(host), score $(score)</description>
+  </rule>
+  <rule id="100753" level="12">
+    <if_sid>100750</if_sid>
+    <field name="attribution">^artex-confirmed$</field>
+    <description>Ammit: ARTEX activity from $(src_ip)$(host), score $(score)</description>
+  </rule>
+</group>
